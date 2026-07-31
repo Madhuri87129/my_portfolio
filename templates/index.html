@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhuri Hadapad | Full Stack Developer</title>
+<style>
+    :root {
+        --bg: #0a0e17;
+        --panel: rgba(255,255,255,0.04);
+        --border: rgba(255,255,255,0.08);
+        --accent: #7dd3fc;
+        --accent2: #c084fc;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Consolas', 'Courier New', monospace;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+    }
+
+    /* animated grid background */
+    .grid-bg {
+        position: fixed; inset: 0; z-index: -1;
+        background-image:
+            linear-gradient(rgba(125,211,252,0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(125,211,252,0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+        animation: drift 20s linear infinite;
+    }
+    @keyframes drift { from { background-position: 0 0; } to { background-position: 40px 40px; } }
+
+    nav {
+        position: fixed; top: 0; width: 100%; z-index: 100;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 18px 50px; backdrop-filter: blur(10px);
+        background: rgba(10,14,23,0.7); border-bottom: 1px solid var(--border);
+    }
+    .logo { color: var(--accent); font-weight: bold; font-size: 20px; }
+    .logo::before { content: "> "; color: var(--accent2); }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; transition: 0.3s; }
+    nav a:hover { color: var(--accent); }
+
+    header {
+        min-height: 100vh; display: flex; flex-direction: column;
+        justify-content: center; align-items: center; text-align: center;
+        padding: 0 20px;
+    }
+    .hero-tag {
+        color: var(--accent2); font-size: 14px; letter-spacing: 2px;
+        border: 1px solid var(--border); padding: 6px 16px; border-radius: 20px;
+        margin-bottom: 20px; background: var(--panel);
+    }
+    header h1 { font-size: 44px; margin-bottom: 15px; }
+    header h1 span { color: var(--accent); }
+    #typed { color: var(--accent2); font-size: 20px; min-height: 30px; }
+    #typed::after { content: "|"; animation: blink 0.8s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    header p.desc { color: var(--muted); max-width: 550px; margin: 20px 0 30px; line-height: 1.6; }
+
+    .btn-row { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+        padding: 12px 26px; border-radius: 8px; text-decoration: none;
+        font-size: 14px; font-weight: bold; transition: 0.3s; border: 1px solid var(--accent);
+    }
+    .btn-fill { background: var(--accent); color: #0a0e17; }
+    .btn-fill:hover { background: transparent; color: var(--accent); }
+    .btn-outline { color: var(--accent); }
+    .btn-outline:hover { background: var(--accent); color: #0a0e17; }
+
+    section { padding: 90px 50px; max-width: 1100px; margin: auto; }
+    .section-title { font-size: 28px; margin-bottom: 40px; text-align: center; }
+    .section-title span { color: var(--accent); }
+    .section-title::before { content: "// "; color: var(--accent2); }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .about-card {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+        padding: 30px; backdrop-filter: blur(10px);
+    }
+    .about-card p { color: var(--muted); line-height: 1.8; font-size: 15px; margin-bottom: 12px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .stat-box {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+        padding: 20px; text-align: center;
+    }
+    .stat-box h3 { color: var(--accent); font-size: 24px; }
+    .stat-box p { color: var(--muted); font-size: 13px; margin-top: 5px; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; }
+    .skill-chip {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+        padding: 16px; text-align: center; transition: 0.3s; cursor: default;
+    }
+    .skill-chip:hover { border-color: var(--accent); transform: translateY(-4px); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    .project-card {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+        padding: 24px; transition: 0.3s; position: relative; overflow: hidden;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-6px); }
+    .project-num { color: var(--accent2); font-size: 13px; letter-spacing: 1px; }
+    .project-card h3 { margin: 8px 0 10px; font-size: 18px; }
+    .project-card p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tag { font-size: 11px; background: rgba(125,211,252,0.1); color: var(--accent); padding: 4px 10px; border-radius: 6px; }
+    .project-links { display: flex; gap: 15px; }
+    .project-links a { color: var(--accent); font-size: 13px; text-decoration: none; font-weight: bold; }
+    .project-links a:hover { text-decoration: underline; }
+
+    .contact-box {
+        background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+        padding: 50px; text-align: center;
+    }
+    .contact-box p { color: var(--muted); margin-bottom: 25px; }
+    .contact-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
+    .contact-links a {
+        color: var(--text); text-decoration: none; border: 1px solid var(--border);
+        padding: 10px 20px; border-radius: 25px; font-size: 14px; transition: 0.3s;
+        background: rgba(255,255,255,0.02);
+    }
+    .contact-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+    footer { text-align: center; padding: 30px; color: #475569; font-size: 12px; border-top: 1px solid var(--border); }
+
+    @media (max-width: 768px) {
+        .about-grid { grid-template-columns: 1fr; }
+        nav ul { display: none; }
+        header h1 { font-size: 32px; }
+        section { padding: 60px 25px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+    <div class="logo">madhuri.dev</div>
+    <ul>
+        <li><a href="#about">about</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#contact">contact</a></li>
+    </ul>
+</nav>
+
+<header>
+    <div class="hero-tag">FINAL YEAR BCA STUDENT · GRADUATING 2027</div>
+    <h1>Hi, I'm <span>Madhuri Hadapad</span></h1>
+    <div id="typed"></div>
+    <p class="desc">
+        Aspiring Full Stack Developer with hands-on experience across the web stack —
+        building clean, functional applications from database to browser. Currently
+        pursuing BCA, looking for full stack developer opportunities.
+    </p>
+    <div class="btn-row">
+        <a href="#projects" class="btn btn-fill">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+</header>
+
+<section id="about">
+    <h2 class="section-title">About <span>Me</span></h2>
+    <div class="about-grid">
+        <div class="about-card">
+            <p>I'm a final-year BCA student at KLE JT BCA, Gadag, graduating in 2027, with a strong
+            foundation in programming, databases, and web development.</p>
+            <p>I enjoy building full stack applications — from designing schemas and writing backend
+            logic to crafting responsive, interactive front-ends.</p>
+            <p>Actively seeking full stack developer roles where I can apply what I've learned and
+            keep growing as an engineer.</p>
+        </div>
+        <div class="stat-grid">
+            <div class="stat-box"><h3>8.04</h3><p>BCA CGPA</p></div>
+            <div class="stat-box"><h3>2027</h3><p>Graduating</p></div>
+            <div class="stat-box"><h3>4+</h3><p>Projects Built</p></div>
+            <div class="stat-box"><h3>6+</h3><p>Technologies</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Tech <span>Stack</span></h2>
+    <div class="skills-grid">
+        <div class="skill-chip">Python</div>
+        <div class="skill-chip">Java</div>
+        <div class="skill-chip">C</div>
+        <div class="skill-chip">HTML/CSS</div>
+        <div class="skill-chip">JavaScript</div>
+        <div class="skill-chip">MySQL</div>
+        <div class="skill-chip">Flask</div>
+        <div class="skill-chip">Git/GitHub</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+    <div class="projects-grid">
+
+        <div class="project-card">
+            <div class="project-num">01</div>
+            <h3>Hotel Registration System</h3>
+            <p>A full stack CRUD web app to register, view, update, and delete hotel records,
+            with a Flask backend, SQLite database, and a dynamic front-end.</p>
+            <div class="tag-row">
+                <span class="tag">Flask</span><span class="tag">SQLite</span><span class="tag">Python</span>
+            </div>
+            <div class="project-links">
+                <a href="https://github.com/yourusername/hotel-registration-system" target="_blank">GitHub Repo →</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-num">02</div>
+            <h3>Data Analysis Dashboard</h3>
+            <p>A Python-based project that cleans, analyzes, and visualizes datasets to
+            surface trends and insights through interactive charts.</p>
+            <div class="tag-row">
+                <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span>
+            </div>
+            <div class="project-links">
+                <a href="https://github.com/yourusername/data-analysis-dashboard" target="_blank">GitHub Repo →</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-num">03</div>
+            <h3>Student Management System</h3>
+            <p>A MySQL-backed application to manage student records — add, search,
+            update, and delete student data through a simple interface.</p>
+            <div class="tag-row">
+                <span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">JDBC</span>
+            </div>
+            <div class="project-links">
+                <a href="https://github.com/yourusername/student-management-system" target="_blank">GitHub Repo →</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-num">04</div>
+            <h3>Personal Portfolio Website</h3>
+            <p>A fully responsive personal portfolio built from scratch with HTML, CSS,
+            and JavaScript, featuring custom animations and a terminal-inspired design.</p>
+            <div class="tag-row">
+                <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+            </div>
+            <div class="project-links">
+                <a href="https://github.com/yourusername/portfolio" target="_blank">GitHub Repo →</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <div class="contact-box">
+        <p>Open to full stack developer opportunities, internships, and collaborations. Reach out anytime.</p>
+        <div class="contact-links">
+            <a href="mailto:hmahadevappa25@gmail.com">✉ hmahadevappa25@gmail.com</a>
+            <a href="tel:+916361299730">📞 +91 63612 99730</a>
+            <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+            <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Madhuri Hadapad · Built with HTML, CSS & JavaScript
+</footer>
+
+<script>
+    const roles = [
+        "Full Stack Developer",
+        "Software Engineer",
+        "Problem Solver",
+        "Lifelong Learner"
+    ];
+    let roleIndex = 0, charIndex = 0, deleting = false;
+    const typedEl = document.getElementById("typed");
+
+    function typeLoop() {
+        const current = roles[roleIndex];
+        if (!deleting) {
+            typedEl.textContent = current.substring(0, charIndex + 1);
+            charIndex++;
+            if (charIndex === current.length) {
+                deleting = true;
+                setTimeout(typeLoop, 1200);
+                return;
+            }
+        } else {
+            typedEl.textContent = current.substring(0, charIndex - 1);
+            charIndex--;
+            if (charIndex === 0) {
+                deleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+            }
+        }
+        setTimeout(typeLoop, deleting ? 40 : 90);
+    }
+    typeLoop();
+
+    // scroll-reveal for sections
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = 1;
+                entry.target.style.transform = "translateY(0)";
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll("section").forEach(sec => {
+        sec.style.opacity = 0;
+        sec.style.transform = "translateY(30px)";
+        sec.style.transition = "opacity 0.7s ease, transform 0.7s ease";
+        observer.observe(sec);
+    });
+</script>
+
+</body>
+</html>
